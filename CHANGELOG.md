@@ -8,6 +8,9 @@ DigYourWindows 是一款开源、完全离线的 Windows 深度诊断工具：�
 
 ## [Unreleased]
 
+_(暂无)_
+
+## [v0.1.0] - 2026-09-28
 ### 新增
 
 - 以 WPF（.NET 10）重写 Windows 诊断工具，提供硬件信息、事件日志与可靠性记录查询；
