@@ -7,7 +7,7 @@
 #endif
 
 #ifndef AppPublisher
-  #define AppPublisher "Build Workbench"
+  #define AppPublisher "holtwood-projects"
 #endif
 
 #ifndef AppExeName

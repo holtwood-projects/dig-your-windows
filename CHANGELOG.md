@@ -8,6 +8,9 @@ DigYourWindows 是一款开源、完全离线的 Windows 深度诊断工具：�
 
 ## [Unreleased]
 
+> 当前发布版本：**1.2.0**（2026-04-27），与 `Directory.Build.props` 和
+> `docs/zh-CN/changelog.md` 保持一致。以下未发布条目为 1.2.0 之后的归档轻量化改动。
+
 ### 新增
 
 - 以 WPF（.NET 10）重写 Windows 诊断工具，提供硬件信息、事件日志与可靠性记录查询；
@@ -38,6 +41,8 @@ DigYourWindows 是一款开源、完全离线的 Windows 深度诊断工具：�
   `TreatWarningsAsErrors` 零容忍告警。
 - 采纳 OpenSpec 规范管理工作流；规范与设计文档在归档阶段进一步收敛。
 - README 与文档站多轮重构，最终定位为归档稳定版并精简为单页说明。
+- 构建元数据统一品牌名为 `holtwood-projects`（`Directory.Build.props` 的 Authors /
+  Copyright、安装脚本与 Inno Setup 的 Publisher）。
 
 ### 修复
 

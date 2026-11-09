@@ -11,7 +11,7 @@
 .PARAMETER AppName
     Application display name (default: DigYourWindows).
 .PARAMETER AppPublisher
-    Publisher name (default: Build Workbench).
+    Publisher name (default: holtwood-projects).
 .PARAMETER Version
     Application version override (defaults to Version in Directory.Build.props).
 .PARAMETER OutputDir
@@ -30,7 +30,7 @@ param(
     [string]$Configuration = "Release",
     [string]$Runtime = "win-x64",
     [string]$AppName = "DigYourWindows",
-    [string]$AppPublisher = "Build Workbench",
+    [string]$AppPublisher = "holtwood-projects",
     [string]$Version = "",
     [string]$OutputDir = "",
     [string]$PublishDir = "",
