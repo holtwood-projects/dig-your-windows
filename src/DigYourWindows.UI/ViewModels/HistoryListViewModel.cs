@@ -41,7 +41,7 @@ public sealed partial class HistoryListViewModel : ObservableObject
         {
             var summaries = await _historyStoreService.ListSummariesAsync();
             HistoryEntries = new ObservableCollection<DiagnosticHistorySummary>(summaries);
-            IsHistoryEmpty = !summaries.Any();
+            IsHistoryEmpty = summaries.Count == 0;
         }
         catch (Exception ex)
         {
