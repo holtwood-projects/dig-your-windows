@@ -4,63 +4,64 @@
 
 # DigYourWindows
 
-[![CI](https://github.com/holtwood-projects/dig-your-windows/actions/workflows/ci.yml/badge.svg)](https://github.com/holtwood-projects/dig-your-windows/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Release](https://img.shields.io/github/v/release/holtwood-projects/dig-your-windows)](https://github.com/holtwood-projects/dig-your-windows/releases)
+A fully offline Windows diagnostics tool written with .NET 10 and WPF. It collects hardware information, monitors load and sensors, reads system error and reliability records, and produces a simple health score with exportable reports.
 
-> Official docs: [https://holtwood-projects.github.io/dig-your-windows/](https://holtwood-projects.github.io/dig-your-windows/)
+Documentation: <https://holtwood-projects.github.io/dig-your-windows/>
 
-**DigYourWindows** is an open-source, lightweight, and fully offline Windows deep diagnostics tool. Collect hardware status with one click, monitor performance load in real time, troubleshoot system error logs and reliability records, and output a quantified health score with targeted optimization suggestions.
+The project is archived at the stable v1.2.1 state. It is no longer actively developed, though small fixes may still be accepted.
 
----
+## Run it
 
-## Quick Start
+Download the current build from [GitHub Releases](https://github.com/holtwood-projects/dig-your-windows/releases/tag/v1.2.1):
 
-### Version Selection
+- `DigYourWindows_1.2.1_win-x64_standalone.zip` includes the .NET runtime and is the easiest choice for most users.
+- `DigYourWindows_1.2.1_win-x64_portable.zip` is smaller but requires the .NET 10 Desktop Runtime.
+- `SHA256SUMS.txt` contains checksums for both archives.
 
-| Version | File | Size | Dependency Requirements | Use Case |
-| :--- | :--- | :--- | :--- | :--- |
-| **Standalone edition (recommended)** | `DigYourWindows_<version>_win-x64_standalone.zip` | ~180 MB | None (complete runtime bundled) | Offline environments, ready to run out of the box, portable on a USB drive |
-| **Framework-dependent edition** | `DigYourWindows_<version>_win-x64_portable.zip` | ~60 MB | System requires .NET 10 already installed | Size-sensitive users, developers, or users with .NET already set up |
+You can also run from source on Windows with the .NET 10 SDK:
 
-> **Note**: Releases also include a `SHA256SUMS.txt` for integrity verification. The Inno Setup installer (`DigYourWindows_Setup.exe`) is not currently published with releases.
-
-> **Tip**: Right-click and "Run as administrator" to fully read low-level hardware data such as GPU sensors and disk SMART.
-
-### Usage Flow
-
-```text
-[ 1. 启动程序 ]  ──>  以管理员身份运行 DigYourWindows.UI.exe
-       │
-[ 2. 一键采集 ]  ──>  点击「刷新数据」，自动提取硬件规格、传感器指标与系统日志
-       │
-[ 3. 监控排查 ]  ──>  在仪表盘查看 CPU/GPU 实时波形、检查事件日志告警与稳定性趋势
-       │
-[ 4. 评估优化 ]  ──>  查看 0~100 系统健康综合评分，并参考下发的系统优化方案
-       │
-[ 5. 导出留存 ]  ──>  一键导出独立单文件 HTML 报告（支持离线浏览）或 JSON 数据
+```powershell
+dotnet restore DigYourWindows.slnx
+dotnet run --project src/DigYourWindows.UI/DigYourWindows.UI.csproj -c Release --no-restore
 ```
 
----
+Run the program as administrator if you need low-level GPU sensor or disk SMART data.
 
-## Feature Comparison
+Typical flow:
 
-| Module | Monitoring & Diagnostic Capabilities | Output & Analytical Value |
-| :--- | :--- | :--- |
-| **Hardware specs** | CPU, GPU, memory slots/frequency, network adapters, USB topology | Clearly lists the detailed hardware inventory and bus connections of the whole machine |
-| **Real-time monitoring** | Real-time CPU/GPU temperature, workload, operating frequency, VRAM, network throughput | Visualized dynamic trend charts to quickly catch high load, frequency drops, or abnormal heating |
-| **Disk health** | NVMe / SATA drive attributes, SMART status, health percentage | Predicts potential drive failures to guard against data loss in advance |
-| **System logs** | Filters and extracts Error and Warning events at the System and Application level | Locates root causes of app crashes, system deadlocks, driver failures, and more |
-| **Stability monitoring** | Taps into the Windows Reliability Monitor reliability history index | Generates daily stability trend charts that objectively reflect recent system behavior |
-| **Health score** | Stability (40%) + Performance (30%) + Memory (15%) + Disk (15%) | An overall 0~100 score that pinpoints system weaknesses and offers fix suggestions |
-| **Report export** | Export a self-contained single-file HTML report, or export structured JSON | Reports are viewable offline and easy to share, and also handy for secondary data analysis |
-| **Offline security** | 100% local computation and local storage (SQLite history) | Zero network upload, zero privacy leakage, secure and auditable |
+1. Click refresh to collect hardware, sensors, logs, and reliability data.
+2. Inspect CPU/GPU trends, disk SMART status, warnings, errors, and recent stability.
+3. Read the 0–100 health score and suggested fixes.
+4. Export a self-contained HTML report or structured JSON.
 
----
+To create local distribution zips and checksums yourself, run `./scripts/publish.ps1 -Configuration Release`; output is written under `artifacts/release/`.
+
+## What it checks
+
+- CPU, GPU, memory slots, network adapters, and USB topology
+- Real-time temperature, load, frequency, VRAM, and network throughput
+- NVMe / SATA SMART data and estimated disk health
+- Error and warning events from System and Application logs
+- Windows Reliability Monitor history and daily stability trends
+- A weighted health score: stability 40%, performance 30%, memory 15%, disk 15%
+
+Everything is computed and stored locally. History is saved in SQLite; nothing is uploaded.
+
+## Build
+
+Building requires the .NET 10 SDK on Windows.
+
+```powershell
+dotnet restore DigYourWindows.slnx
+dotnet build DigYourWindows.slnx -c Release --no-restore
+dotnet test DigYourWindows.slnx -c Release --no-restore
+```
+
+Release packaging scripts are in `scripts/`.
 
 ## License
 
-This project is open-sourced under the [MIT License](LICENSE).
+[MIT](LICENSE)
 
 ---
 
@@ -69,60 +70,61 @@ This project is open-sourced under the [MIT License](LICENSE).
 
 # DigYourWindows
 
-[![CI](https://github.com/holtwood-projects/dig-your-windows/actions/workflows/ci.yml/badge.svg)](https://github.com/holtwood-projects/dig-your-windows/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Release](https://img.shields.io/github/v/release/holtwood-projects/dig-your-windows)](https://github.com/holtwood-projects/dig-your-windows/releases)
+一个完全离线的 Windows 深度诊断工具，使用 .NET 10 和 WPF 编写。它可以采集硬件信息、监测负载和传感器、读取系统错误与可靠性记录，并给出简单的健康评分和可导出的报告。
 
-> 官方文档: [https://holtwood-projects.github.io/dig-your-windows/](https://holtwood-projects.github.io/dig-your-windows/)
+文档：<https://holtwood-projects.github.io/dig-your-windows/>
 
-**DigYourWindows** 是一款开源、轻量且完全离线的 Windows 深度诊断工具。一键采集硬件状态、实时监测性能负载、排查系统错误日志与可靠性记录，并输出量化健康评分与针对性优化建议。
+项目已归档在稳定的 v1.2.1 状态，不再积极开发，只保留必要的小修复。
 
----
+## 运行方式
 
-## 快速上手
+可以从 [GitHub Releases](https://github.com/holtwood-projects/dig-your-windows/releases/tag/v1.2.1) 下载当前构建：
 
-### 版本选择
+- `DigYourWindows_1.2.1_win-x64_standalone.zip` 自带 .NET 运行时，适合大多数用户。
+- `DigYourWindows_1.2.1_win-x64_portable.zip` 体积更小，但需要先安装 .NET 10 Desktop Runtime。
+- `SHA256SUMS.txt` 是两个压缩包的校验文件。
 
-| 版本 | 文件名 | 体积 | 依赖要求 | 适用场景 |
-| :--- | :--- | :--- | :--- | :--- |
-| **独立运行版（推荐）** | `DigYourWindows_<version>_win-x64_standalone.zip` | ~180 MB | 无（已打包完整运行时） | 离线环境、即开即用、U盘便携随身运行 |
-| **框架依赖版** | `DigYourWindows_<version>_win-x64_portable.zip` | ~60 MB | 系统需已安装 .NET 10 | 体积敏感、开发者或已装 .NET 环境的用户 |
+也可以在 Windows 上安装 .NET 10 SDK 后从源码运行：
 
-> **说明**：Release 同时附有 `SHA256SUMS.txt` 校验文件；Inno Setup 安装包（`DigYourWindows_Setup.exe`）目前未随 Release 发布。
-
-> **提示**：建议右键「以管理员身份运行」，以完整读取 GPU 传感器与磁盘 SMART 等底层硬件数据。
-
-### 使用流程
-
-```text
-[ 1. 启动程序 ]  ──>  以管理员身份运行 DigYourWindows.UI.exe
-       │
-[ 2. 一键采集 ]  ──>  点击「刷新数据」，自动提取硬件规格、传感器指标与系统日志
-       │
-[ 3. 监控排查 ]  ──>  在仪表盘查看 CPU/GPU 实时波形、检查事件日志告警与稳定性趋势
-       │
-[ 4. 评估优化 ]  ──>  查看 0~100 系统健康综合评分，并参考下发的系统优化方案
-       │
-[ 5. 导出留存 ]  ──>  一键导出独立单文件 HTML 报告（支持离线浏览）或 JSON 数据
+```powershell
+dotnet restore DigYourWindows.slnx
+dotnet run --project src/DigYourWindows.UI/DigYourWindows.UI.csproj -c Release --no-restore
 ```
 
----
+需要读取底层 GPU 传感器或磁盘 SMART 数据时，请右键以管理员身份运行。
 
-## 功能对照
+常见使用流程：
 
-| 模块 | 监测与诊断能力 | 输出与分析价值 |
-| :--- | :--- | :--- |
-| **硬件规格** | CPU、GPU、内存插槽/频率、网络适配器、USB 拓扑 | 清晰罗列整机详细硬件清单与总线连接情况 |
-| **实时监控** | CPU/GPU 实时温度、工作负载、运行频率、显存、网络吞吐 | 图表可视化动态走势，快速捕捉高负载、降频或异常升温 |
-| **磁盘健康** | NVMe / SATA 硬盘属性、SMART 状态、健康度百分比 | 预测硬盘潜在故障，提前防范数据丢失风险 |
-| **系统日志** | 筛选提取 System 与 Application 级别 Error、Warning 事件 | 定位应用崩溃、系统死锁、驱动故障等根因 |
-| **稳定性监视** | 接入 Windows Reliability Monitor 可靠性历史索引 | 生成每日稳定性趋势图，客观反映近期系统运行状态 |
-| **健康评分** | 稳定性 (40%) + 性能 (30%) + 内存 (15%) + 磁盘 (15%) | 0~100 分综合打分，定位系统短板并给出修复建议 |
-| **报告导出** | 导出自包含的单文件 HTML 报告，或导出结构化 JSON | 报告离线可查、易于分享传阅，也便于二次数据分析 |
-| **离线安全** | 100% 本地运算与本地存储（SQLite 历史记录） | 零网络上传、零隐私外泄，安全可审计 |
+1. 点击刷新，采集硬件、传感器、日志和可靠性数据。
+2. 查看 CPU/GPU 趋势、磁盘 SMART、警告、错误和近期稳定性。
+3. 阅读 0–100 健康评分和对应的处理建议。
+4. 导出单文件 HTML 报告或结构化 JSON。
 
----
+如果你想自己在本地打分发 zip 和校验文件，可以运行 `./scripts/publish.ps1 -Configuration Release`，产物在 `artifacts/release/` 下。
+
+## 能检查什么
+
+- CPU、GPU、内存插槽、网卡和 USB 拓扑
+- 实时温度、负载、频率、显存占用和网络吞吐
+- NVMe / SATA 磁盘 SMART 与健康状态
+- 系统和应用日志中的错误、警告事件
+- Windows 可靠性监视器历史与每日稳定性趋势
+- 加权健康评分：稳定性 40%、性能 30%、内存 15%、磁盘 15%
+
+所有计算和存储都在本地完成。历史记录保存在 SQLite 中，不会上传。
+
+## 构建
+
+在 Windows 上构建需要 .NET 10 SDK。
+
+```powershell
+dotnet restore DigYourWindows.slnx
+dotnet build DigYourWindows.slnx -c Release --no-restore
+dotnet test DigYourWindows.slnx -c Release --no-restore
+```
+
+发布打包脚本在 `scripts/` 目录。
 
 ## 许可证
 
-本项目基于 [MIT License](LICENSE) 开源。
+[MIT](LICENSE)

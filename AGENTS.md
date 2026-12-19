@@ -1,6 +1,6 @@
 # DigYourWindows — AI Agent Reference
 
-**Project**: Windows 深度诊断工具 | .NET 10 WPF | **Status**: v1.2.0 归档稳定版
+**Project**: Windows 深度诊断工具 | .NET 10 WPF | **Status**: v1.2.1 归档稳定版
 **Repo**: `holtwood-projects/dig-your-windows` | **Docs**: `https://holtwood-projects.github.io/dig-your-windows/`
 
 ---
@@ -121,4 +121,4 @@ scopes: core ui tests docs build
 
 ## Archive Status
 
-**v1.2.0** 是稳定归档版本。项目不再积极开发，仅保留 bug 修复。
+**v1.2.1** 是稳定归档版本。项目不再积极开发，仅保留 bug 修复。
